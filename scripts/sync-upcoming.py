@@ -13,6 +13,13 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def default_source():
+    """../NBA_Data next to this project if it exists, else ~/Data/NBA_Data."""
+    sibling = ROOT.parent / 'NBA_Data'
+    home = Path.home() / 'Data' / 'NBA_Data'
+    return home if home.exists() and not sibling.exists() else sibling
+
+
 def build_pace(source, season):
     label = f'{season}-{str(season + 1)[-2:]}'
     logs = source / 'team_game_logs' / f'team_game_logs_{label}.csv'
@@ -63,7 +70,7 @@ def compact_event(e):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--source', type=Path, default=ROOT.parent / 'NBA_Data')
+    parser.add_argument('--source', type=Path, default=default_source())
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
     today = now.astimezone(ZoneInfo('America/New_York')).date()

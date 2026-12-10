@@ -55,7 +55,7 @@ python3 scripts/sync-data.py
 python3 scripts/sync-upcoming.py
 ```
 
-Or specify a different NBA_Data directory:
+By default the scripts use `../NBA_Data` if it exists, otherwise `~/Data/NBA_Data`. Or specify a different NBA_Data directory:
 
 ```sh
 python3 scripts/sync-data.py --source /path/to/NBA_Data

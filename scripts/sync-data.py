@@ -6,8 +6,16 @@ import io
 import json
 from pathlib import Path
 
+
+def default_source():
+    """../NBA_Data next to this project if it exists, else ~/Data/NBA_Data."""
+    sibling = Path(__file__).resolve().parents[2] / 'NBA_Data'
+    home = Path.home() / 'Data' / 'NBA_Data'
+    return home if home.exists() and not sibling.exists() else sibling
+
+
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--source', type=Path, default=Path(__file__).resolve().parents[2] / 'NBA_Data')
+parser.add_argument('--source', type=Path, default=default_source())
 args = parser.parse_args()
 files = sorted((args.source / 'team_game_logs').glob('team_game_logs_[0-9]*.csv'))
 if not files:
